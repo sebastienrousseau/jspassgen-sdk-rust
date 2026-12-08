@@ -6,7 +6,7 @@ All notable changes to this crate are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions move in
 `0.0.1` steps, in lockstep with the jspassgen suite.
 
-## [0.0.25] - Unreleased
+## [0.0.25] - 2026-12-08
 
 The suite's fourth lockstep version. The random source is unchanged.
 
@@ -15,8 +15,7 @@ The suite's fourth lockstep version. The random source is unchanged.
 - The version moves to 0.0.25 in `Cargo.toml`, `Cargo.lock`,
   `fuzz/Cargo.lock`, `CITATION.cff`, the support tables, the bug report
   form and the README install line, in lockstep with the jspassgen
-  suite. `CITATION.cff` has no `date-released` until the release dates
-  it.
+  suite.
 - The workflows' actions move to current releases (Dependabot #11):
   `taiki-e/install-action` 2.90.13, `github/codeql-action` 4.39.5,
   `actions/setup-node` 7.2.0 and `ossf/scorecard-action` 2.6.0, each
