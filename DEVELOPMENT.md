@@ -4,7 +4,7 @@
 
 ## Toolchain
 
-- Rust from `mise.toml` (1.98.1 locally); the floor is `rust-version`
+- Rust from `mise.toml` (1.100.1 locally); the floor is `rust-version`
   1.85 and CI builds and tests on 1.85.0 and stable.
   `.cargo/config.toml` makes the resolver pick dependency versions 1.85
   can build.

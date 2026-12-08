@@ -19,6 +19,11 @@ The suite's fifth lockstep version. The random source is unchanged.
   release. `CITATION.cff` keeps the 0.0.25 `date-released` until the
   release dates 0.0.26.
 
+### Fixed
+
+- `DEVELOPMENT.md` names Rust 1.100.1 for local work, the toolchain
+  `mise.toml` has pinned since 0.0.25, instead of 1.98.1.
+
 ## [0.0.25] - 2026-12-08
 
 The suite's fourth lockstep version. The random source is unchanged.
