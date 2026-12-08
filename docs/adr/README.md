@@ -4,7 +4,7 @@
 
 Decisions specific to this crate. Suite-wide decisions are jspassgen's
 ADRs, starting with
-[ADR 0001: the jspassgen ecosystem in lockstep](https://github.com/sebastienrousseau/jspassgen/blob/master/docs/adr/0001-ecosystem-lockstep.md).
+[ADR 0001: the jspassgen ecosystem in lockstep](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md).
 
 | ADR | Title | Status |
 | :--- | :--- | :--- |

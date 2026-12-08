@@ -15,7 +15,7 @@ port of the core of [jspassgen](https://github.com/sebastienrousseau/jspassgen)
 (`packages/core`), published to crates.io as `jspassgen`. It generates
 passwords in the caller's process from the operating system's CSPRNG.
 It is not a network client. The suite's design is jspassgen's
-[ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/master/docs/adr/0001-ecosystem-lockstep.md).
+[ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md).
 
 Today it holds only the random source (`RandomSource`, `OsRandom`). The
 generators are ported against jspassgen's conformance kit, which
