@@ -23,6 +23,8 @@ The suite's fourth lockstep version. The random source is unchanged.
   pinned by commit SHA. The crate's dependencies do not move.
 - The README logo loads from cloudcdn.pro instead of
   raw.githubusercontent.com, as jspassgen's has since 0.0.25.
+- `mise.toml` pins Rust 1.100.1 for local work, the stable release CI
+  installs, instead of 1.98.1.
 
 ### Fixed
 
