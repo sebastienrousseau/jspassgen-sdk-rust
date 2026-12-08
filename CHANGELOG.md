@@ -8,6 +8,24 @@ All notable changes to this crate are recorded here. The format follows
 
 ## [0.0.25] - Unreleased
 
+The suite's fourth lockstep version. The random source is unchanged.
+
+### Changed
+
+- The version moves to 0.0.25 in `Cargo.toml`, `Cargo.lock`,
+  `fuzz/Cargo.lock`, `CITATION.cff`, the support tables, the bug report
+  form and the README install line, in lockstep with the jspassgen
+  suite. `CITATION.cff` has no `date-released` until the release dates
+  it.
+- The workflows' actions move to current releases (Dependabot #11):
+  `taiki-e/install-action` 2.90.13, `github/codeql-action` 4.39.5,
+  `actions/setup-node` 7.2.0 and `ossf/scorecard-action` 2.6.0, each
+  pinned by commit SHA. The crate's dependencies do not move.
+- The README logo loads from cloudcdn.pro instead of
+  raw.githubusercontent.com, as jspassgen's has since 0.0.25.
+- `mise.toml` pins Rust 1.100.1 for local work, the stable release CI
+  installs, instead of 1.98.1.
+
 ### Fixed
 
 - The release notes' checksums list `SHA256SUMS` itself, so every

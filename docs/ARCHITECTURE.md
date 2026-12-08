@@ -36,5 +36,5 @@ conformance kit exists. The kit's draw tapes record each `random_int`
 call core makes; a test `RandomSource` replays them, so a port has to
 make the same draws in the same order and produce the same password.
 See jspassgen's
-[ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/master/docs/adr/0001-ecosystem-lockstep.md),
+[ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md),
 section 4.
