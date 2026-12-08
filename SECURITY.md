@@ -6,8 +6,9 @@
 
 | Version | Status | Security fixes |
 | :--- | :--- | :--- |
-| `0.0.24` | Latest release | Yes |
-| `0.0.23` | Previous release | No |
+| `0.0.25` | Latest release | Yes |
+| `0.0.24` | Previous release | No |
+| `0.0.23` | Older release | No |
 | `0.0.22` | Older release | No |
 
 The latest release receives security fixes; an older release is fixed

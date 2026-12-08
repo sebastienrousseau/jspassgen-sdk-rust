@@ -6,8 +6,9 @@
 
 | Version | Status | Fixes |
 | :--- | :--- | :--- |
-| `0.0.24` | Latest release | Yes |
-| `0.0.23` | Previous release | No |
+| `0.0.25` | Latest release | Yes |
+| `0.0.24` | Previous release | No |
+| `0.0.23` | Older release | No |
 | `0.0.22` | Older release | No |
 
 Versions move in `0.0.1` steps, in lockstep with the jspassgen suite;
