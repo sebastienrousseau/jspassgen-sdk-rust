@@ -6,6 +6,7 @@
 
 | Version | Status | Security fixes |
 | :--- | :--- | :--- |
+| `0.0.26` | In development, not released | Fixed on the release branch |
 | `0.0.25` | Latest release | Yes |
 | `0.0.24` | Previous release | No |
 | `0.0.23` | Older release | No |

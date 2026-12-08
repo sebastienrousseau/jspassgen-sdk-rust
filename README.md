@@ -58,7 +58,7 @@
 ### As a Rust library
 
 ```bash
-cargo add jspassgen@0.0.25
+cargo add jspassgen@0.0.26
 ```
 
 The package and the library are both named `jspassgen`. This version
