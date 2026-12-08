@@ -21,6 +21,8 @@ The suite's fourth lockstep version. The random source is unchanged.
   `taiki-e/install-action` 2.90.13, `github/codeql-action` 4.39.5,
   `actions/setup-node` 7.2.0 and `ossf/scorecard-action` 2.6.0, each
   pinned by commit SHA. The crate's dependencies do not move.
+- The README logo loads from cloudcdn.pro instead of
+  raw.githubusercontent.com, as jspassgen's has since 0.0.25.
 
 ### Fixed
 
