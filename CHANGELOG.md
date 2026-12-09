@@ -12,6 +12,9 @@ The suite's fifth lockstep version. The random source is unchanged.
 
 ### Added
 
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17854), which
+  reached the passing level on 2026-12-09.
 - `make semver` and the CI job "API compatibility with the last tag"
   compare the public API with the last `v*` tag through
   cargo-semver-checks 0.51.0 and fail on a breaking change. Cargo

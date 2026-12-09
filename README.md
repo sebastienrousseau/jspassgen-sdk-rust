@@ -250,6 +250,9 @@ The crate makes no network call, has no telemetry and reads no files.
 run on `main`. A cargo-fuzz target checks `random_int` against its
 contract on every pull request (`make fuzz`).
 
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17854).
+
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ---
