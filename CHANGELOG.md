@@ -17,7 +17,7 @@ The suite's fifth lockstep version. The random source is unchanged.
   reached the passing level on 2026-12-09.
 - `make semver` and the CI job "API compatibility with the last tag"
   compare the public API with the last `v*` tag through
-  cargo-semver-checks 0.51.0 and fail on a breaking change. Cargo
+  cargo-semver-checks 0.52.0 and fail on a breaking change. Cargo
   counts every `0.0.x` step as major, which would let any change
   through, so the gate checks the step as a minor release. With no tag
   it passes and says so. `DEVELOPMENT.md` had listed it as not here
@@ -35,10 +35,9 @@ The suite's fifth lockstep version. The random source is unchanged.
   stay on the crate's graph: the unpublished harness has no licence,
   libfuzzer-sys adds LLVM's NCSA licence, and the harness's path
   dependency on the crate counts as a wildcard.
-
 - `mise.toml` pins every tool the Makefile calls, at the versions CI
   runs: cargo-llvm-cov 0.9.1 with `llvm-tools-preview`, cargo-deny
-  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.51.0,
+  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.52.0,
   cargo-fuzz 0.13.2, Python 3.14.4, codespell 2.4.3 and reuse 6.3.0,
   plus cargo-audit 0.23.0, uv 0.13.12 (which installs codespell and
   reuse) and Node.js 24.23.0 (CI's Node.js 22 bundles npm 10, which

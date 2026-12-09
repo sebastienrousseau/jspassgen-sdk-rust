@@ -11,7 +11,7 @@
 - `mise install` provides every other tool the gates call, at the
   versions CI runs: cargo-llvm-cov 0.9.1 (with `llvm-tools-preview`),
   cargo-deny 0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks
-  0.51.0, cargo-fuzz 0.13.2, Python 3.14.4 for the complexity script,
+  0.52.0, cargo-fuzz 0.13.2, Python 3.14.4 for the complexity script,
   and for the docs Node.js (markdownlint-cli2 through `npx`), codespell
   2.4.3 and reuse 6.3.0; also cargo-audit 0.23.0 for `make audit`, and
   uv, which installs codespell and reuse. Node.js is 24.23.0 where the
