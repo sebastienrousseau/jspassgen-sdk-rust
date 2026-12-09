@@ -44,7 +44,8 @@ doc:
 # (`cargo install cargo-deny --locked`).
 deny:
 	$(CARGO) deny --locked check
-	$(CARGO) deny --locked --manifest-path fuzz/Cargo.toml check advisories sources
+	python3 -I scripts/check-fuzz-deny.py
+	$(CARGO) deny --locked --manifest-path fuzz/Cargo.toml --config fuzz/deny.toml check
 
 # Cyclomatic 10, cognitive 15, Halstead difficulty 30 and 60 lines per
 # function, 500 lines per file, on every tracked .rs file. Needs

@@ -33,12 +33,14 @@ The suite's fifth lockstep version. The random source is unchanged.
   `.github/dependabot.yml`), the minimum release age applied to every
   dependency. Security updates are not delayed.
 - `make deny`, and so `make check`, the Dependency policy CI job and
-  the release gate, also checks `fuzz/Cargo.lock` for RustSec
-  advisories and sources; before, an advisory in the fuzz harness's
-  dependencies failed only the local `make audit`. Licences and bans
-  stay on the crate's graph: the unpublished harness has no licence,
-  libfuzzer-sys adds LLVM's NCSA licence, and the harness's path
-  dependency on the crate counts as a wildcard.
+  the release gate, also checks the fuzz workspace for RustSec
+  advisories, licences, bans and sources; before, an advisory in the
+  fuzz harness's dependencies failed only the local `make audit`. It
+  uses `fuzz/deny.toml`: the crate's policy plus two allowances that
+  fit only the unpublished harness (libfuzzer-sys's NCSA licence; no
+  licence and a path dependency without a version in an unpublished
+  crate). `scripts/check-fuzz-deny.py` fails if the two policies
+  differ in anything else.
 - `mise.toml` pins every tool the Makefile calls, at the versions CI
   runs: cargo-llvm-cov 0.9.1 with `llvm-tools-preview`, cargo-deny
   0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.52.0,

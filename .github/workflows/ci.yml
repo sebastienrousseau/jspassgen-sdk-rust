@@ -129,7 +129,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
       - name: Install cargo-deny
         run: cargo install cargo-deny --locked --version 0.20.2
-      - name: Advisories, licences, bans, sources; fuzz advisories, sources
+      - name: Advisories, licences, bans, sources; the same for fuzz
         run: make deny
 
   semver:
