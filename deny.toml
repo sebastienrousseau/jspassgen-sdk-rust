@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# cargo-deny policy: `cargo deny check` (part of `make check`).
+# cargo-deny policy: `cargo deny check` (part of `make check`). `make
+# deny` also checks fuzz/Cargo.lock against it, for advisories and
+# sources only (Makefile).
 
 [graph]
 all-features = true

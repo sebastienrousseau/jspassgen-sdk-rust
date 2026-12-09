@@ -36,9 +36,15 @@ coverage:
 doc:
 	RUSTDOCFLAGS="-D warnings" $(CARGO) doc --locked --no-deps --all-features
 
-# Needs cargo-deny (`cargo install cargo-deny --locked`).
+# The crate against deny.toml, then fuzz/Cargo.lock (a workspace of its
+# own) for advisories and sources. Licences and bans stay on the crate:
+# the unpublished harness has no licence, libfuzzer-sys adds LLVM's
+# NCSA, outside the allow-list, and the harness's path dependency on
+# the crate counts as a wildcard. Needs cargo-deny
+# (`cargo install cargo-deny --locked`).
 deny:
 	$(CARGO) deny --locked check
+	$(CARGO) deny --locked --manifest-path fuzz/Cargo.toml check advisories sources
 
 # Cyclomatic 10, cognitive 15, Halstead difficulty 30 and 60 lines per
 # function, 500 lines per file, on every tracked .rs file. Needs
@@ -69,7 +75,7 @@ endif
 
 # RustSec advisories in Cargo.lock and fuzz/Cargo.lock (cargo-audit);
 # a warning (unmaintained, unsound, yanked) fails too. CI reads the
-# advisories of Cargo.lock with `make deny`. Needs the network.
+# advisories of both lockfiles with `make deny`. Needs the network.
 audit:
 	$(CARGO) audit --deny warnings
 	$(CARGO) audit --deny warnings --file fuzz/Cargo.lock

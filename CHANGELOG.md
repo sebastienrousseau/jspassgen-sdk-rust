@@ -24,9 +24,17 @@ The suite's fifth lockstep version. The random source is unchanged.
   yet; it is not a required status check.
 - `make audit` runs cargo-audit 0.23.0 over `Cargo.lock` and
   `fuzz/Cargo.lock`, with warnings (unmaintained, unsound, yanked)
-  denied. CI's cargo-deny reads only `Cargo.lock`.
+  denied.
 
 ### Changed
+
+- `make deny`, and so `make check`, the Dependency policy CI job and
+  the release gate, also checks `fuzz/Cargo.lock` for RustSec
+  advisories and sources; before, an advisory in the fuzz harness's
+  dependencies failed only the local `make audit`. Licences and bans
+  stay on the crate's graph: the unpublished harness has no licence,
+  libfuzzer-sys adds LLVM's NCSA licence, and the harness's path
+  dependency on the crate counts as a wildcard.
 
 - `mise.toml` pins every tool the Makefile calls, at the versions CI
   runs: cargo-llvm-cov 0.9.1 with `llvm-tools-preview`, cargo-deny

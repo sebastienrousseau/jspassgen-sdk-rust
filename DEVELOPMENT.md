@@ -28,16 +28,23 @@
 | `make doc` | rustdoc with warnings denied | Format and lint |
 | `make build`, `make test` | every target; unit, statistical, README and doc tests | Build and tests (Linux stable and 1.85.0, macOS, Windows) |
 | `make coverage` | 100% lines and regions of `src/` | Coverage |
-| `make deny` | RustSec advisories, licences, bans, sources | Dependency policy |
+| `make deny` | RustSec advisories, licences, bans, sources; advisories and sources of `fuzz/Cargo.lock` | Dependency policy |
 | `make complexity` | cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per function, 500 lines per file, every tracked `.rs` | Complexity ceilings |
 | `make versions`, `make package-check` | version restatements, package allow-list | Versions and package contents |
 | `make semver` | no breaking change to the public API since the last `v*` tag (cargo-semver-checks) | API compatibility with the last tag |
-| `make audit` | RustSec advisories, and unmaintained, unsound or yanked crates, in `Cargo.lock` and `fuzz/Cargo.lock` (cargo-audit) | none: CI reads the advisories of `Cargo.lock` with `make deny` |
+| `make audit` | RustSec advisories, and unmaintained, unsound or yanked crates, in `Cargo.lock` and `fuzz/Cargo.lock` (cargo-audit) | none: CI reads the advisories of both lockfiles with `make deny` |
 | `make fuzz` | cargo-fuzz on `random_int` for 60 s, nightly | Fuzz |
 | `make docs-lint` | markdownlint, codespell, reuse | Docs lint |
 
 `make check` runs every gate but `semver`, `audit`, `fuzz` and
 `docs-lint`, in order.
+
+`make deny` checks the crate's graph against `deny.toml`, then
+`fuzz/Cargo.lock`, a workspace of its own, for advisories and sources
+only. The crate's licence and ban rules do not fit the fuzz harness: it
+is never published and has no licence, libfuzzer-sys adds LLVM's NCSA
+licence, which the allow-list does not hold, and its path dependency on
+the crate counts as a wildcard.
 
 `make semver` builds the public API of the working tree and of the last
 `v*` tag (`git describe`) and compares them. Cargo counts every `0.0.x`
