@@ -19,9 +19,23 @@ The suite's fifth lockstep version. The random source is unchanged.
   through, so the gate checks the step as a minor release. With no tag
   it passes and says so. `DEVELOPMENT.md` had listed it as not here
   yet; it is not a required status check.
+- `make audit` runs cargo-audit 0.23.0 over `Cargo.lock` and
+  `fuzz/Cargo.lock`, with warnings (unmaintained, unsound, yanked)
+  denied. CI's cargo-deny reads only `Cargo.lock`.
 
 ### Changed
 
+- `mise.toml` pins every tool the Makefile calls, at the versions CI
+  runs: cargo-llvm-cov 0.9.1 with `llvm-tools-preview`, cargo-deny
+  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.51.0,
+  cargo-fuzz 0.13.2, Python 3.14.4, codespell 2.4.3 and reuse 6.3.0,
+  plus cargo-audit 0.23.0, uv 0.13.12 (which installs codespell and
+  reuse) and Node.js 24.23.0 (CI's Node.js 22 bundles npm 10, which
+  ignores `min-release-age`). After `mise install`, `make check`,
+  `make semver`, `make audit`, `make fuzz` (with rustup's nightly) and
+  `make docs-lint` find every tool they call; before, the codespell
+  and reuse shims failed with "no version set" and cargo-audit and
+  cargo-fuzz needed `mise x`.
 - The version moves to 0.0.26 in `Cargo.toml`, `Cargo.lock`,
   `fuzz/Cargo.lock`, `CITATION.cff`, the bug report form and the README
   install line, in lockstep with the jspassgen suite. The support

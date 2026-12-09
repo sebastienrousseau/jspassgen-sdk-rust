@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Local gates. `make check` runs what the CI workflow runs, in order, and
 # is the one command that validates a change. `make semver` and `make
-# fuzz` run the API and Fuzz CI jobs, and `make docs-lint` the Docs lint
-# workflow's checks.
+# fuzz` run the API and Fuzz CI jobs, `make docs-lint` the Docs lint
+# workflow's checks, and `make audit` the RustSec audit of both
+# lockfiles. `mise install` provides every tool they call (mise.toml).
 
 CARGO ?= cargo
 CLIPPY_FLAGS := -D warnings -W clippy::cognitive_complexity -W clippy::too_many_lines
 
-.PHONY: check fmt fmt-check lint build test coverage doc deny complexity versions package-check semver fuzz docs-lint clean
+.PHONY: check fmt fmt-check lint build test coverage doc deny complexity versions package-check semver audit fuzz docs-lint clean
 
 check: fmt-check lint build test coverage doc deny versions package-check complexity
 
@@ -65,6 +66,13 @@ ifeq ($(SEMVER_BASELINE),)
 else
 	$(CARGO) semver-checks check-release --baseline-rev $(SEMVER_BASELINE) --release-type minor
 endif
+
+# RustSec advisories in Cargo.lock and fuzz/Cargo.lock (cargo-audit);
+# a warning (unmaintained, unsound, yanked) fails too. CI reads the
+# advisories of Cargo.lock with `make deny`. Needs the network.
+audit:
+	$(CARGO) audit --deny warnings
+	$(CARGO) audit --deny warnings --file fuzz/Cargo.lock
 
 # Fuzz random_int against its contract (tests/contract) for FUZZ_TIME
 # seconds. Needs a nightly toolchain and cargo-fuzz

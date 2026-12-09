@@ -224,6 +224,7 @@ None yet; the Quick Start above is the one runnable sample. An
 ```bash
 make check      # CI's gate, in order (all but semver and fuzz)
 make semver     # no breaking API change since the last release tag
+make audit      # RustSec audit of Cargo.lock and fuzz/Cargo.lock
 make docs-lint  # markdownlint, codespell and reuse
 ```
 

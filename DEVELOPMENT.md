@@ -8,10 +8,16 @@
   1.85 and CI builds and tests on 1.85.0 and stable.
   `.cargo/config.toml` makes the resolver pick dependency versions 1.85
   can build.
-- Gate tools: cargo-llvm-cov 0.9.1 (`llvm-tools-preview`), cargo-deny
-  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.51.0,
-  Python 3 for the complexity script, and for the docs markdownlint-cli2
-  (through `npx`), codespell and reuse.
+- `mise install` provides every other tool the gates call, at the
+  versions CI runs: cargo-llvm-cov 0.9.1 (with `llvm-tools-preview`),
+  cargo-deny 0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks
+  0.51.0, cargo-fuzz 0.13.2, Python 3.14.4 for the complexity script,
+  and for the docs Node.js (markdownlint-cli2 through `npx`), codespell
+  2.4.3 and reuse 6.3.0; also cargo-audit 0.23.0 for `make audit`, and
+  uv, which installs codespell and reuse. Node.js is 24.23.0 where the
+  Docs lint job uses 22, because npm 10 ignores the `min-release-age`
+  setting. `make fuzz` also needs rustup's nightly toolchain, unpinned
+  as in CI.
 
 ## Gates
 
@@ -26,11 +32,12 @@
 | `make complexity` | cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per function, 500 lines per file, every tracked `.rs` | Complexity ceilings |
 | `make versions`, `make package-check` | version restatements, package allow-list | Versions and package contents |
 | `make semver` | no breaking change to the public API since the last `v*` tag (cargo-semver-checks) | API compatibility with the last tag |
+| `make audit` | RustSec advisories, and unmaintained, unsound or yanked crates, in `Cargo.lock` and `fuzz/Cargo.lock` (cargo-audit) | none: CI reads the advisories of `Cargo.lock` with `make deny` |
 | `make fuzz` | cargo-fuzz on `random_int` for 60 s, nightly | Fuzz |
 | `make docs-lint` | markdownlint, codespell, reuse | Docs lint |
 
-`make check` runs every gate but `semver`, `fuzz` and `docs-lint`, in
-order.
+`make check` runs every gate but `semver`, `audit`, `fuzz` and
+`docs-lint`, in order.
 
 `make semver` builds the public API of the working tree and of the last
 `v*` tag (`git describe`) and compares them. Cargo counts every `0.0.x`

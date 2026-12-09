@@ -1,5 +1,28 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# The toolchain for local work; CI installs the same with
-# dtolnay/rust-toolchain. rust-version in Cargo.toml (1.85) is the floor.
+#
+# The local toolchain: after `mise install`, `make check`, `make semver`,
+# `make audit`, `make fuzz` and `make docs-lint` need nothing else but
+# rustup's nightly for `make fuzz`, which CI also takes unpinned.
+# rust-version in Cargo.toml (1.85) is the floor. The other pins are the
+# versions CI runs, so move each one with its counterpart in ci.yml,
+# release.yml and docs-lint.yml: Rust (stable, and the API job's
+# toolchain, which moves with cargo-semver-checks), the cargo tools,
+# Python (the runner's python3), codespell (actions-codespell v2.4.3)
+# and REUSE (reuse-action v6.0.0 runs the fsfe/reuse:6 image, 6.3.0).
+# cargo-audit is local only (`make audit`); CI reads advisories with
+# cargo-deny. Node runs `npx markdownlint-cli2`; CI uses Node 22, but
+# its npm 10 ignores min-release-age, and 24.23.0 bundles npm 11.21.3,
+# which honours it. uv is how mise installs the pipx: tools.
 [tools]
-rust = "1.100.1"
+rust = { version = "1.100.1", components = "llvm-tools-preview" }
+python = "3.14.4"
+node = "24.23.0"
+uv = "0.13.12"
+"cargo:cargo-llvm-cov" = "0.9.1"
+"cargo:cargo-deny" = "0.20.2"
+"cargo:rust-code-analysis-cli" = "0.0.25"
+"cargo:cargo-semver-checks" = "0.51.0"
+"cargo:cargo-audit" = "0.23.0"
+"cargo:cargo-fuzz" = "0.13.2"
+"pipx:codespell" = "2.4.3"
+"pipx:reuse" = { version = "6.3.0", extras = "charset-normalizer" }
