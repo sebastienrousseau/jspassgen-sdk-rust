@@ -6,7 +6,7 @@ All notable changes to this crate are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions move in
 `0.0.1` steps, in lockstep with the jspassgen suite.
 
-## [0.0.26] - Unreleased
+## [0.0.26] - 2026-12-10
 
 The suite's fifth lockstep version. The random source is unchanged.
 
@@ -53,11 +53,9 @@ The suite's fifth lockstep version. The random source is unchanged.
   and reuse shims failed with "no version set" and cargo-audit and
   cargo-fuzz needed `mise x`.
 - The version moves to 0.0.26 in `Cargo.toml`, `Cargo.lock`,
-  `fuzz/Cargo.lock`, `CITATION.cff`, the bug report form and the README
-  install line, in lockstep with the jspassgen suite. The support
-  tables list 0.0.26 as in development and keep 0.0.25 as the latest
-  release. `CITATION.cff` keeps the 0.0.25 `date-released` until the
-  release dates 0.0.26.
+  `fuzz/Cargo.lock`, `CITATION.cff`, the support tables, the bug report
+  form and the README install line, in lockstep with the jspassgen
+  suite.
 
 ### Fixed
 
