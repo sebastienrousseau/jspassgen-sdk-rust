@@ -6,6 +6,62 @@ All notable changes to this crate are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions move in
 `0.0.1` steps, in lockstep with the jspassgen suite.
 
+## [0.0.26] - 2026-12-10
+
+The suite's fifth lockstep version. The random source is unchanged.
+
+### Added
+
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17854), which
+  reached the passing level on 2026-12-09.
+- `make semver` and the CI job "API compatibility with the last tag"
+  compare the public API with the last `v*` tag through
+  cargo-semver-checks 0.52.0 and fail on a breaking change. Cargo
+  counts every `0.0.x` step as major, which would let any change
+  through, so the gate checks the step as a minor release. With no tag
+  it passes and says so. `DEVELOPMENT.md` had listed it as not here
+  yet; it is not a required status check.
+- `make audit` runs cargo-audit 0.23.0 over `Cargo.lock` and
+  `fuzz/Cargo.lock`, with warnings (unmaintained, unsound, yanked)
+  denied.
+
+### Changed
+
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
+- `make deny`, and so `make check`, the Dependency policy CI job and
+  the release gate, also checks the fuzz workspace for RustSec
+  advisories, licences, bans and sources; before, an advisory in the
+  fuzz harness's dependencies failed only the local `make audit`. It
+  uses `fuzz/deny.toml`: the crate's policy plus two allowances that
+  fit only the unpublished harness (libfuzzer-sys's NCSA licence; no
+  licence and a path dependency without a version in an unpublished
+  crate). `scripts/check-fuzz-deny.py` fails if the two policies
+  differ in anything else.
+- `mise.toml` pins every tool the Makefile calls, at the versions CI
+  runs: cargo-llvm-cov 0.9.1 with `llvm-tools-preview`, cargo-deny
+  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.52.0,
+  cargo-fuzz 0.13.2, Python 3.14.4, codespell 2.4.3 and reuse 6.3.0,
+  plus cargo-audit 0.23.0, uv 0.13.12 (which installs codespell and
+  reuse) and Node.js 24.23.0 (CI's Node.js 22 bundles npm 10, which
+  ignores `min-release-age`). After `mise install`, `make check`,
+  `make semver`, `make audit`, `make fuzz` (with rustup's nightly) and
+  `make docs-lint` find every tool they call; before, the codespell
+  and reuse shims failed with "no version set" and cargo-audit and
+  cargo-fuzz needed `mise x`.
+- The version moves to 0.0.26 in `Cargo.toml`, `Cargo.lock`,
+  `fuzz/Cargo.lock`, `CITATION.cff`, the support tables, the bug report
+  form and the README install line, in lockstep with the jspassgen
+  suite.
+
+### Fixed
+
+- `DEVELOPMENT.md` names Rust 1.100.1 for local work, the toolchain
+  `mise.toml` has pinned since 0.0.25, instead of 1.98.1.
+
 ## [0.0.25] - 2026-12-08
 
 The suite's fourth lockstep version. The random source is unchanged.

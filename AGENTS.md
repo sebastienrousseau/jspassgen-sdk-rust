@@ -61,6 +61,9 @@ jspassgen has shipped since 0.0.21.
   denied, `cargo deny`, versions, package contents and complexity
   (cyclomatic 10, cognitive 15, Halstead 30, 60 lines per function, 500
   per file). `make docs-lint` passes for Markdown, spelling and REUSE.
+- `make semver` passes: no breaking change to the public API since the
+  last `v*` tag. A break is a decision for the maintainer, not a gate
+  to work around.
 - `#![forbid(unsafe_code)]` stays.
 - No blanket lint suppressions; a specific `#[allow]` carries a
   `reason`.

@@ -4,14 +4,20 @@
 
 ## Toolchain
 
-- Rust from `mise.toml` (1.98.1 locally); the floor is `rust-version`
+- Rust from `mise.toml` (1.100.1 locally); the floor is `rust-version`
   1.85 and CI builds and tests on 1.85.0 and stable.
   `.cargo/config.toml` makes the resolver pick dependency versions 1.85
   can build.
-- Gate tools: cargo-llvm-cov 0.9.1 (`llvm-tools-preview`), cargo-deny
-  0.20.2, rust-code-analysis-cli 0.0.25, Python 3 for the complexity
-  script, and for the docs markdownlint-cli2 (through `npx`), codespell
-  and reuse.
+- `mise install` provides every other tool the gates call, at the
+  versions CI runs: cargo-llvm-cov 0.9.1 (with `llvm-tools-preview`),
+  cargo-deny 0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks
+  0.52.0, cargo-fuzz 0.13.2, Python 3.14.4 for the complexity script,
+  and for the docs Node.js (markdownlint-cli2 through `npx`), codespell
+  2.4.3 and reuse 6.3.0; also cargo-audit 0.23.0 for `make audit`, and
+  uv, which installs codespell and reuse. Node.js is 24.23.0 where the
+  Docs lint job uses 22, because npm 10 ignores the `min-release-age`
+  setting. `make fuzz` also needs rustup's nightly toolchain, unpinned
+  as in CI.
 
 ## Gates
 
@@ -22,13 +28,39 @@
 | `make doc` | rustdoc with warnings denied | Format and lint |
 | `make build`, `make test` | every target; unit, statistical, README and doc tests | Build and tests (Linux stable and 1.85.0, macOS, Windows) |
 | `make coverage` | 100% lines and regions of `src/` | Coverage |
-| `make deny` | RustSec advisories, licences, bans, sources | Dependency policy |
+| `make deny` | RustSec advisories, licences, bans, sources, for the crate and for the fuzz workspace | Dependency policy |
 | `make complexity` | cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per function, 500 lines per file, every tracked `.rs` | Complexity ceilings |
 | `make versions`, `make package-check` | version restatements, package allow-list | Versions and package contents |
+| `make semver` | no breaking change to the public API since the last `v*` tag (cargo-semver-checks) | API compatibility with the last tag |
+| `make audit` | RustSec advisories, and unmaintained, unsound or yanked crates, in `Cargo.lock` and `fuzz/Cargo.lock` (cargo-audit) | none: CI reads the advisories of both lockfiles with `make deny` |
 | `make fuzz` | cargo-fuzz on `random_int` for 60 s, nightly | Fuzz |
 | `make docs-lint` | markdownlint, codespell, reuse | Docs lint |
 
-`make check` runs every gate but `fuzz` and `docs-lint`, in order.
+`make check` runs every gate but `semver`, `audit`, `fuzz` and
+`docs-lint`, in order.
+
+`make deny` checks the crate's graph against `deny.toml`, then the fuzz
+workspace (`fuzz/Cargo.lock`, a workspace of its own) against
+`fuzz/deny.toml`, with all four checks. `fuzz/deny.toml` is `deny.toml`
+plus two allowances that fit only the unpublished harness:
+libfuzzer-sys may carry LLVM's NCSA licence, and an unpublished crate
+may have no licence and a path dependency without a version (the
+harness's `jspassgen = { path = ".." }`). Keeping them out of
+`deny.toml` means the published crate never gets them.
+`scripts/check-fuzz-deny.py` runs first and fails if the two files
+differ in anything else.
+
+`make semver` builds the public API of the working tree and of the last
+`v*` tag (`git describe`) and compares them. Cargo counts every `0.0.x`
+step as a major release, which would let any change through, so the
+gate checks the step as a minor release: a change Cargo's SemVer rules
+call breaking (a public item removed, a signature changed) fails, and an
+addition that breaks nothing passes. With no `v*` tag, as in a shallow
+clone, it passes and says so. It stays out of `make check` because the
+release workflow runs that on the tagged commit, where the last tag is
+the commit itself; the API job runs it wherever CI runs. The job
+installs Rust 1.100.1 rather than stable, since cargo-semver-checks
+reads the rustdoc JSON of the Rust releases it was built for.
 
 ## Tests
 
@@ -60,7 +92,6 @@ each arrives when it has something to work on:
 | More cargo-fuzz targets | the first input parser (configuration, templates) |
 | `.github/demo.tape` and `.github/demo.gif` | an example with output worth showing |
 | Rendered manual and its deploy workflow | the generators' user documentation |
-| cargo-semver-checks | a published version to compare against (after 0.0.22) |
 | SBOM | not scheduled yet |
 
 ## Release model
