@@ -28,6 +28,10 @@ The suite's fifth lockstep version. The random source is unchanged.
 
 ### Changed
 
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
 - `make deny`, and so `make check`, the Dependency policy CI job and
   the release gate, also checks `fuzz/Cargo.lock` for RustSec
   advisories and sources; before, an advisory in the fuzz harness's
