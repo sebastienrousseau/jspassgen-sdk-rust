@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Local gates. `make check` runs what the CI workflow runs, in order, and
-# is the one command that validates a change. `make docs-lint` runs the
-# Docs lint workflow's checks.
+# is the one command that validates a change. `make semver` and `make
+# fuzz` run the API and Fuzz CI jobs, and `make docs-lint` the Docs lint
+# workflow's checks.
 
 CARGO ?= cargo
 CLIPPY_FLAGS := -D warnings -W clippy::cognitive_complexity -W clippy::too_many_lines
 
-.PHONY: check fmt fmt-check lint build test coverage doc deny complexity versions package-check fuzz docs-lint clean
+.PHONY: check fmt fmt-check lint build test coverage doc deny complexity versions package-check semver fuzz docs-lint clean
 
 check: fmt-check lint build test coverage doc deny versions package-check complexity
 
@@ -49,6 +50,21 @@ versions:
 
 package-check:
 	scripts/check-package.sh
+
+# The public API against the last v* tag (cargo-semver-checks): a
+# breaking change fails. Cargo counts every 0.0.x step as a major
+# release, which would let any change through, so the release type is
+# set to minor. With no v* tag (a shallow clone) there is no baseline;
+# the target says so and passes. Not in `check`, since on a release tag
+# the last tag is the commit itself: the API CI job runs it instead.
+SEMVER_BASELINE = $(shell git describe --tags --abbrev=0 --match 'v*' HEAD 2>/dev/null)
+
+semver:
+ifeq ($(SEMVER_BASELINE),)
+	@echo "No v* tag yet: the semver gate starts with the first release."
+else
+	$(CARGO) semver-checks check-release --baseline-rev $(SEMVER_BASELINE) --release-type minor
+endif
 
 # Fuzz random_int against its contract (tests/contract) for FUZZ_TIME
 # seconds. Needs a nightly toolchain and cargo-fuzz

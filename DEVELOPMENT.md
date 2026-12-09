@@ -9,9 +9,9 @@
   `.cargo/config.toml` makes the resolver pick dependency versions 1.85
   can build.
 - Gate tools: cargo-llvm-cov 0.9.1 (`llvm-tools-preview`), cargo-deny
-  0.20.2, rust-code-analysis-cli 0.0.25, Python 3 for the complexity
-  script, and for the docs markdownlint-cli2 (through `npx`), codespell
-  and reuse.
+  0.20.2, rust-code-analysis-cli 0.0.25, cargo-semver-checks 0.51.0,
+  Python 3 for the complexity script, and for the docs markdownlint-cli2
+  (through `npx`), codespell and reuse.
 
 ## Gates
 
@@ -25,10 +25,24 @@
 | `make deny` | RustSec advisories, licences, bans, sources | Dependency policy |
 | `make complexity` | cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per function, 500 lines per file, every tracked `.rs` | Complexity ceilings |
 | `make versions`, `make package-check` | version restatements, package allow-list | Versions and package contents |
+| `make semver` | no breaking change to the public API since the last `v*` tag (cargo-semver-checks) | API compatibility with the last tag |
 | `make fuzz` | cargo-fuzz on `random_int` for 60 s, nightly | Fuzz |
 | `make docs-lint` | markdownlint, codespell, reuse | Docs lint |
 
-`make check` runs every gate but `fuzz` and `docs-lint`, in order.
+`make check` runs every gate but `semver`, `fuzz` and `docs-lint`, in
+order.
+
+`make semver` builds the public API of the working tree and of the last
+`v*` tag (`git describe`) and compares them. Cargo counts every `0.0.x`
+step as a major release, which would let any change through, so the
+gate checks the step as a minor release: a change Cargo's SemVer rules
+call breaking (a public item removed, a signature changed) fails, and an
+addition that breaks nothing passes. With no `v*` tag, as in a shallow
+clone, it passes and says so. It stays out of `make check` because the
+release workflow runs that on the tagged commit, where the last tag is
+the commit itself; the API job runs it wherever CI runs. The job
+installs Rust 1.100.1 rather than stable, since cargo-semver-checks
+reads the rustdoc JSON of the Rust releases it was built for.
 
 ## Tests
 
@@ -60,7 +74,6 @@ each arrives when it has something to work on:
 | More cargo-fuzz targets | the first input parser (configuration, templates) |
 | `.github/demo.tape` and `.github/demo.gif` | an example with output worth showing |
 | Rendered manual and its deploy workflow | the generators' user documentation |
-| cargo-semver-checks | a published version to compare against (after 0.0.22) |
 | SBOM | not scheduled yet |
 
 ## Release model

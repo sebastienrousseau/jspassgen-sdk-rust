@@ -3,7 +3,9 @@
 # Format, lint, complexity, build and test on stable and on the minimum
 # supported Rust (rust-version in Cargo.toml), coverage (lines and
 # regions), the dependency policy (cargo-deny) and the release checks.
-# Together these are `make check`. The Fuzz job runs `make fuzz`.
+# Together these are `make check`. The API job runs `make semver`
+# (cargo-semver-checks against the last v* tag) and the Fuzz job runs
+# `make fuzz`.
 name: CI
 
 on:
@@ -129,6 +131,29 @@ jobs:
         run: cargo install cargo-deny --locked --version 0.20.2
       - name: Advisories, licences, bans, sources
         run: make deny
+
+  semver:
+    name: API compatibility with the last tag (cargo-semver-checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tags, so `make semver` finds the last v* tag to compare
+          # against; with none it passes and says so.
+          fetch-depth: 0
+      # cargo-semver-checks reads the rustdoc JSON of the Rust releases
+      # it was built for, so the toolchain is pinned with it: move both
+      # together, and with mise.toml.
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          toolchain: 1.100.1
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+        with:
+          tool: cargo-semver-checks@0.51.0
+      - name: No breaking change to the public API since the last tag
+        run: make semver
 
   fuzz:
     name: Fuzz (cargo-fuzz, random_int)

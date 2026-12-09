@@ -10,6 +10,16 @@ All notable changes to this crate are recorded here. The format follows
 
 The suite's fifth lockstep version. The random source is unchanged.
 
+### Added
+
+- `make semver` and the CI job "API compatibility with the last tag"
+  compare the public API with the last `v*` tag through
+  cargo-semver-checks 0.51.0 and fail on a breaking change. Cargo
+  counts every `0.0.x` step as major, which would let any change
+  through, so the gate checks the step as a minor release. With no tag
+  it passes and says so. `DEVELOPMENT.md` had listed it as not here
+  yet; it is not a required status check.
+
 ### Changed
 
 - The version moves to 0.0.26 in `Cargo.toml`, `Cargo.lock`,

@@ -222,7 +222,8 @@ None yet; the Quick Start above is the one runnable sample. An
 ## Development
 
 ```bash
-make check      # every gate CI runs, in order
+make check      # CI's gate, in order (all but semver and fuzz)
+make semver     # no breaking API change since the last release tag
 make docs-lint  # markdownlint, codespell and reuse
 ```
 
@@ -276,6 +277,8 @@ arrives with the generators.
   with the jspassgen suite, and each step may break.
 - The breaking axis is the public Rust API: the `RandomSource` trait,
   `OsRandom` and the `Error` variants (`Error` is `#[non_exhaustive]`).
+  `make semver` (cargo-semver-checks) compares it with the last release
+  tag on every pull request and fails on a breaking change.
 - Once generators exist, their output is part of that axis: for the same
   draws, a change to the password produced is breaking even when no
   signature moves, and the conformance kit pins it.
