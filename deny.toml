@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# cargo-deny policy: `cargo deny check` (part of `make check`).
+# cargo-deny policy: `cargo deny check` (part of `make check`). The fuzz
+# workspace is checked against fuzz/deny.toml, this policy plus two
+# allowances for the unpublished harness; scripts/check-fuzz-deny.py
+# keeps the two in step.
 
 [graph]
 all-features = true

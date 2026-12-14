@@ -58,7 +58,7 @@
 ### As a Rust library
 
 ```bash
-cargo add jspassgen@0.0.25
+cargo add jspassgen@0.0.26
 ```
 
 The package and the library are both named `jspassgen`. This version
@@ -142,7 +142,7 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.github.io`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member ships at 0.0.25, the suite's fourth lockstep release: the
+Every member ships at 0.0.26, the suite's fifth lockstep release: the
 core, CLI, MCP and LSP servers on npm, the Python, Rust, Java and .NET
 SDKs on PyPI, crates.io, Maven Central and NuGet, and the C++ SDK and
 the site as GitHub releases. The table gives each member's purpose, and
@@ -222,7 +222,9 @@ None yet; the Quick Start above is the one runnable sample. An
 ## Development
 
 ```bash
-make check      # every gate CI runs, in order
+make check      # CI's gate, in order (all but semver and fuzz)
+make semver     # no breaking API change since the last release tag
+make audit      # RustSec audit of Cargo.lock and fuzz/Cargo.lock
 make docs-lint  # markdownlint, codespell and reuse
 ```
 
@@ -247,6 +249,9 @@ The crate makes no network call, has no telemetry and reads no files.
 `cargo deny` checks every dependency, and CodeQL and OpenSSF Scorecard
 run on `main`. A cargo-fuzz target checks `random_int` against its
 contract on every pull request (`make fuzz`).
+
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17854).
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -276,6 +281,8 @@ arrives with the generators.
   with the jspassgen suite, and each step may break.
 - The breaking axis is the public Rust API: the `RandomSource` trait,
   `OsRandom` and the `Error` variants (`Error` is `#[non_exhaustive]`).
+  `make semver` (cargo-semver-checks) compares it with the last release
+  tag on every pull request and fails on a breaking change.
 - Once generators exist, their output is part of that axis: for the same
   draws, a change to the password produced is breaking even when no
   signature moves, and the conformance kit pins it.

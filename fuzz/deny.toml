@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# cargo-deny policy for the fuzz workspace (`make deny`). It is the
+# crate's deny.toml plus two allowances for this unpublished harness, so
+# they never reach the published crate. scripts/check-fuzz-deny.py fails
+# if this file differs from deny.toml in anything else.
+
+[graph]
+all-features = true
+
+[advisories]
+# Every RustSec advisory fails the check; there are no ignores.
+ignore = []
+
+[licenses]
+# Permissive licences only, each one present in the dependency graph.
+allow = [
+  "Apache-2.0",
+  "MIT",
+]
+confidence-threshold = 0.9
+
+# Fuzz only: libfuzzer-sys bundles LLVM's libFuzzer, under NCSA.
+[[licenses.exceptions]]
+crate = "libfuzzer-sys"
+allow = ["NCSA"]
+
+# Fuzz only: jspassgen-fuzz is never published and declares no licence.
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Fuzz only: the harness depends on the crate by path (`jspassgen = {
+# path = ".." }`). This allows path dependencies of unpublished crates.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
