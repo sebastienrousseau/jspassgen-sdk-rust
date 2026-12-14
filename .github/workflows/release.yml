@@ -73,7 +73,7 @@ jobs:
         with:
           components: rustfmt, clippy, llvm-tools-preview
       # The versions CI pins; bump them together with ci.yml.
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: cargo-llvm-cov@0.9.1,cargo-deny@0.20.2,rust-code-analysis-cli@0.0.25
       - name: Gate (make check, including cargo deny advisories)
